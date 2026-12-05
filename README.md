@@ -9,10 +9,10 @@ Built as a mini project for the Product Management program by Masai × IIT Roork
 | | Link |
 |---|---|
 | **Launch strategy (PDF, 6 pages)** | [HireMate-Launch-Strategy.pdf](HireMate-Launch-Strategy.pdf) |
-| Home (strategy site) | https://cercit.github.io/hiremate-survey/ |
-| Landing page | https://cercit.github.io/hiremate-survey/home/ |
-| Clickable prototype | https://cercit.github.io/hiremate-survey/demo/ |
-| Research survey (closed 30 Sep 2026) | https://cercit.github.io/hiremate-survey/survey/ |
+| Home (strategy site) | https://samsm.vercel.app/hiremate-survey/ |
+| Landing page | https://samsm.vercel.app/hiremate-survey/home/ |
+| Clickable prototype | https://samsm.vercel.app/hiremate-survey/demo/ |
+| Research survey (closed 30 Sep 2026) | https://samsm.vercel.app/hiremate-survey/survey/ |
 
 ## What's in this repo
 
