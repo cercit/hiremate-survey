@@ -46,7 +46,7 @@ h1 + p, h2 + .lede { text-wrap: balance; }
 .dots li::before { content: ""; position: absolute; left: 1px; top: calc(4px + .62em); width: 6px; height: 6px; border-radius: 50%; background: var(--s-accent); }
 
 /* The conversation, the same on the landing page and in the prototype: the interviewer is raised, your words are pressed in */
-.bubble { padding: 16px 20px 18px; border-radius: 26px 26px 26px 10px; background: var(--s-face); box-shadow: var(--s-up-1); }
+.bubble { padding: 16px 20px 18px; border-radius: 26px 26px 26px 10px; background: var(--s-top, var(--s-face)); box-shadow: var(--s-up-1); }
 .mine, .bubble.me { padding: 16px 20px 18px; border-radius: 26px 26px 10px 26px; background: var(--s-bg); box-shadow: var(--s-in-2); }
 .who { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--s-label); }
 
