@@ -1,171 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<html lang="en" class="product">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HireMate: Practise the real interview</title>
-<script src="../theme.js"></script>
+<script src="../theme.js?v=51"></script>
 <meta name="description" content="AI mock interviews for BFSI and analyst roles, in English and Hindi. Practise the collections call, the loan pitch, the credit case, and know exactly what to fix.">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../hiremate.css?v=1">
 <style>
-  :root{
-    --navy:#0B2545; --navy-2:#13315C; --blue:#1F6FEB; --blue-soft:#E8F0FE;
-    --ink:#132238; --muted:#5B6B80; --line:#E3E8EF; --bg:#f6f7fa; --bg-2:#F6F8FB;
-    --ok:#12A150; --warn:#C2410C; --r:16px;
-  
-    --card:#FFFFFF; --deep:#0B2545; --deep-2:#13315C; --nav-bg:rgba(255,255,255,.92); --hero-top:#F3F7FE; --hover:#FBFCFE; --trust-bg:#FFF8F3; --trust-line:#F3D9C8; --trust-h:#8A2E07; --trust-p:#6B4A36; --shield:#FDE7D8; --proto-bg:#FFF4D6; --proto-line:#F2DDA4; --proto-ink:#8A5A00; --rec-bg:#FDECEC; --rec-line:#F3B6B6; --rec-ink:#B42318;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Devanagari",sans-serif;
-    line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-  section{padding:72px 0}
-  .eyebrow{display:inline-block;font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-soft);
-    padding:6px 12px;border-radius:99px;letter-spacing:.2px}
-  h1{font-size:44px;line-height:1.12;letter-spacing:-1px;margin:18px 0 16px;color:var(--navy)}
-  h2{font-size:32px;line-height:1.2;letter-spacing:-.6px;margin:0 0 12px;color:var(--navy)}
-  h3{font-size:18px;margin:0 0 6px;color:var(--navy)}
-  .lede{font-size:18px;color:var(--muted);max-width:620px}
-  .sub{color:var(--muted)}
-  .center{text-align:center}
-  .center .lede{margin:0 auto}
+  section{padding:var(--section) 0}
+  h1{font-size:50px} h2{font-size:42px} h3{font-size:21px}
+  h2 + .lede{margin-top:14px}
 
-  /* nav */
-  nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-  .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);position:relative;flex:0 0 auto}
-  .mark::after{content:"";position:absolute;inset:8px 7px 9px 8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
-  .brand b{font-size:19px;color:var(--navy);letter-spacing:-.3px}
-  .links{display:flex;gap:26px;align-items:center;font-size:15px}
-  .links a{text-decoration:none;color:var(--muted)}
-  .links a:hover{color:var(--navy)}
+  .hero{padding:34px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;align-items:center}
+  .hero h1{margin:14px 0 20px}
+  .hi{margin-top:12px;text-wrap:balance;color:var(--s-ink-2)}
+  .cta-row{margin-top:30px}
+  .hint{margin-top:18px;font-size:16px;color:var(--s-label)}
 
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;
-    font-weight:600;text-decoration:none;font-size:16px;border:1px solid transparent;cursor:pointer}
-  .btn.primary{background:var(--blue);color:#fff}
-  .btn.primary:hover{background:#185ACC}
-  .btn.ghost{background:var(--card);color:var(--navy);border-color:var(--line)}
-  .btn.ghost:hover{border-color:#C7D6EA}
-  .btn.small{padding:9px 16px;font-size:14px}
+  /* the phone: the one big object of the page */
+  .phone{padding:26px 24px 28px;border-radius:var(--s-r-xl);box-shadow:var(--s-up-4)}
+  .phone-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px;font-size:15px;color:var(--s-label)}
+  .phone .bubble{font-size:16px;line-height:1.55}
+  .bubble.ai{margin-right:22px} .bubble.me{margin:20px 0 0 22px}
+  .score{display:flex;gap:20px;align-items:center;margin-top:24px}
+  .ring{--size:92px}
+  .phone .ring{background-image:conic-gradient(var(--s-accent) 0 72%,transparent 72% 100%)}
+  .fix{font-size:15px;line-height:1.5;color:var(--s-ink-2)}
+  .fix b{color:var(--s-accent-ink)}
 
-  /* hero */
-  .hero{padding:64px 0 56px;background:linear-gradient(180deg,var(--hero-top) 0%,var(--bg) 100%)}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-  .hint{font-size:13px;color:var(--muted);margin-top:12px}
-  .hi{font-size:17px;color:var(--muted);margin-top:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:34px}
+  .pcard{padding:26px 30px 30px;border-radius:30px;box-shadow:var(--s-in-2)}
+  .pcard p,.step p{margin-top:8px;text-wrap:pretty;color:var(--s-ink-2)}
 
-  .phone{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 24px 60px rgba(11,37,69,.12);max-width:380px;margin-left:auto}
-  .phone-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
-  .pill{font-size:12px;background:var(--blue-soft);color:var(--blue);padding:4px 10px;border-radius:99px;font-weight:600}
-  .bubble{border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:15px}
-  .bubble.ai{background:var(--bg-2);border:1px solid var(--line)}
-  .bubble.me{background:var(--blue);color:#fff;margin-left:34px}
-  .who{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.7;margin-bottom:3px}
-  .score{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:6px}
-  .ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--blue) 0 72%,var(--line) 72% 100%);display:grid;place-items:center;flex:0 0 auto}
-  .ring span{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;color:var(--navy)}
-  .fix{font-size:13.5px;color:var(--muted)}
-  .fix b{color:var(--warn)}
+  /* three steps on one pressed track */
+  .steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:38px}
+  .steps::before{content:"";position:absolute;top:24px;left:4px;right:0;height:12px;border-radius:12px;box-shadow:var(--s-in-1)}
+  .step{position:relative}
+  .num{display:grid;place-items:center;width:60px;height:60px;margin-bottom:24px;border-radius:50%;background:var(--s-face);box-shadow:var(--s-up-1);font-size:21px;font-weight:700;color:var(--s-accent-ink)}
 
-  /* problem */
-  .problem{background:var(--deep);color:#fff}
-  .problem h2{color:#fff}
-  .problem .lede{color:#C9D6EA}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-  .pcard{background:var(--deep-2);border:1px solid #23466F;border-radius:var(--r);padding:22px}
-  .pcard h3{color:#fff}
-  .pcard p{color:#C9D6EA;margin:0}
+  /* the four cards share their rows, so quotes start at one height */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gap);margin-top:34px}
+  .role{display:grid;grid-row:span 5;grid-template-rows:subgrid;padding:26px 24px 24px;border-radius:var(--s-r-l);box-shadow:var(--s-up-3)}
+  /* small facts nobody can press: words with a dot, flat on the surface */
+  .role .tag,.price.best::before{padding-left:15px;background:radial-gradient(circle at 3.5px 50%,var(--s-accent) 3.1px,transparent 3.8px);font-size:14.5px;font-weight:600;line-height:1.5;color:var(--s-ink-2)}
+  .role h3{margin-top:4px}
+  .role .sub{margin-top:10px;font-size:16px;line-height:1.55}
+  .role .q{margin-top:20px;padding:16px 18px 18px;border-radius:22px;box-shadow:var(--s-in-2);font-size:16px;line-height:1.5}
+  .role .lang{margin-top:16px;font-size:16px;color:var(--s-label)}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
-  .step{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card)}
-  .num{width:34px;height:34px;border-radius:10px;background:var(--blue-soft);color:var(--blue);font-weight:700;display:grid;place-items:center;margin-bottom:14px}
-  .step p{margin:0;color:var(--muted)}
+  /* the table is a pressed track and HireMate is the chosen, raised column in it */
+  .tablewrap{position:relative;margin-top:34px;padding:14px;border-radius:var(--s-r-l);box-shadow:var(--s-in-2)}
+  .tablewrap::before{content:"";position:absolute;top:14px;bottom:14px;right:14px;width:calc((100% - 28px) * .22);border-radius:22px;background:var(--s-face);box-shadow:var(--s-knob)}
+  table{position:relative;width:100%;table-layout:fixed;border-collapse:collapse}
+  th,td{width:16%;padding:17px 20px;text-align:left;vertical-align:top;line-height:1.45}
+  th:first-child{width:30%} th.us{width:22%}
+  tr > *{background:var(--s-groove) bottom/100% 2px no-repeat}
+  tr > .us,tbody tr:last-child > *{background:none}
+  th{font-size:16px;font-weight:500;color:var(--s-label)}
+  th.us{font-weight:700;color:var(--s-ink)}
+  td.n{color:var(--s-ink-2)} td.y{font-weight:600;color:var(--s-accent-ink)}
 
-  /* roles */
-  .roles{background:var(--bg-2)}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-  .role{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column}
-  .role .tag{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px}
-  .role .q{font-size:14.5px;background:var(--bg-2);border-left:3px solid var(--blue);padding:10px 12px;border-radius:8px;margin:12px 0 0;flex:1}
-  .role .lang{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .trust{display:flex;gap:30px;align-items:center;padding:34px 44px;border-radius:var(--s-r-l);box-shadow:var(--s-up-3)}
+  .shield{display:grid;place-items:center;flex:none;width:84px;height:84px;border-radius:50%;box-shadow:var(--s-in-2);color:var(--s-accent-ink)}
+  .shield svg{width:34px;height:34px}
+  .trust p{max-width:900px;margin-top:8px;color:var(--s-ink-2)}
 
-  /* compare */
-  table{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px}
-  th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{font-size:13px;color:var(--muted);font-weight:600}
-  td.y{color:var(--ok);font-weight:600}
-  td.n{color:var(--muted)}
-  th.us,td.us{background:var(--blue-soft)}
-  .tablewrap{overflow-x:auto;border-radius:var(--r)}
+  .grid-price{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:44px}
+  .price{position:relative;padding:32px 24px 26px;border-radius:var(--s-r-l);box-shadow:var(--s-up-3)}
+  .price.best::before{content:"Best value";position:absolute;top:81px;right:24px}   /* beside the price */
+  .amt{margin-top:8px;font-size:44px;font-weight:700;line-height:1.15;letter-spacing:-.05em}
+  .price.best .amt{color:var(--s-accent-ink)}
+  .per{font-size:16px;color:var(--s-label)}
+  .price ul{margin-top:20px;padding:0;list-style:none}
+  .price li{position:relative;padding:5px 0 5px 28px;font-size:16px;line-height:1.5;color:var(--s-ink-2)}
+  .price li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:6px;border-left:2.5px solid var(--s-accent);border-bottom:2.5px solid var(--s-accent);transform:rotate(-45deg)}
+  .note{margin-top:32px;font-size:16px;color:var(--s-label)}
 
-  /* trust */
-  .trust{border:1px solid var(--trust-line);background:var(--trust-bg);border-radius:var(--r);padding:26px 28px;display:flex;gap:18px;align-items:flex-start}
-  .shield{width:44px;height:44px;border-radius:12px;background:var(--shield);display:grid;place-items:center;flex:0 0 auto;font-size:22px}
-  .trust h3{color:var(--trust-h)}
-  .trust p{margin:0;color:var(--trust-p)}
+  .emp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:52px;align-items:center;padding:46px 52px 50px;border-radius:var(--s-r-xl);box-shadow:var(--s-up-4)}
+  .emp h2{margin:10px 0 14px;font-size:36px}
+  .emp > div > p:not(.eyebrow){color:var(--s-ink-2);line-height:1.7}
+  .stat{padding:26px 30px 30px;border-radius:30px;box-shadow:var(--s-in-2)}
+  .stat b{display:block;font-size:25px;line-height:1.3;letter-spacing:-.035em}
+  .stat span{display:block;margin-top:6px;color:var(--s-ink-2)}
 
-  /* pricing */
-  .grid-price{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-  .price{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card);display:flex;flex-direction:column}
-  .price.best{border:2px solid var(--blue);position:relative}
-  .price.best::before{content:"Best value";position:absolute;top:-12px;left:20px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
-  .amt{font-size:32px;font-weight:700;color:var(--navy);letter-spacing:-.5px;margin:8px 0 2px}
-  .per{font-size:13.5px;color:var(--muted)}
-  .price ul{padding:0;margin:16px 0 0;list-style:none;font-size:14.5px;flex:1}
-  .price li{padding:5px 0 5px 24px;position:relative}
-  .price li::before{content:"";position:absolute;left:2px;top:12px;width:10px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
-  .note{font-size:13px;color:var(--muted);margin-top:18px}
-
-  /* employers */
-  .emp{background:linear-gradient(135deg,var(--deep) 0%,#1A3F6E 100%);color:#fff;border-radius:22px;padding:40px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
-  .emp h2{color:#fff}
-  .emp p{color:#C9D6EA;margin:0}
-  .emp .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
-  .emp .stat b{display:block;font-size:26px;color:#fff}
-  .emp .stat span{font-size:13.5px;color:#C9D6EA}
-
-  /* faq */
-  details{border-bottom:1px solid var(--line);padding:18px 0}
-  summary{font-weight:600;cursor:pointer;color:var(--navy);font-size:16.5px;list-style:none}
+  .final{padding-bottom:64px}
+  .final .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:auto 1fr;gap:28px 64px}
+  .faq{display:grid;gap:24px;grid-column:2;grid-row:1/3}
+  details{padding:0 14px 0 28px;border-radius:33px;box-shadow:var(--s-up-2)}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;font-size:18px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;color:var(--muted);font-weight:400;font-size:22px;line-height:1}
-  details[open] summary::after{content:"–"}
-  details p{color:var(--muted);margin:10px 0 0}
+  summary::after{content:"+";display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;box-shadow:var(--s-up-1);font-size:22px;font-weight:500;line-height:1;color:var(--s-accent-ink)}
+  details[open] summary::after{content:"\2212";box-shadow:var(--s-in-1)}
+  summary:hover{color:var(--s-accent-ink)}
+  summary:focus-visible{border-radius:30px}
+  details p{padding:2px 40px 28px 0;color:var(--s-ink-2)}
 
-  .final{background:var(--bg-2)}
-  footer{border-top:1px solid var(--line);padding:28px 0;font-size:13.5px;color:var(--muted)}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  @media (max-width:960px){
-    .hero .wrap{grid-template-columns:1fr}
-    .phone{margin:10px auto 0}
-    .grid4,.grid-price{grid-template-columns:repeat(2,1fr)}
-    .emp{grid-template-columns:1fr}
+  @media (max-width:1120px){
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+    .phone{width:100%;max-width:520px;margin-inline:auto}
+    .grid4,.grid-price{grid-template-columns:1fr 1fr}
+    .role + .role + .role{margin-top:var(--gap)}
+    .grid-price{row-gap:44px}
+    .emp{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px}
+    .final .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+    .faq{grid-column:1;grid-row:auto}
   }
-  @media (max-width:680px){
-    section{padding:52px 0}
-    h1{font-size:33px}
-    h2{font-size:26px}
-    .lede{font-size:16.5px}
-    .links a:not(.btn):not(.homebtn){display:none}
-    .links{gap:8px} .brand b{display:none}
-    .grid3,.steps,.grid4,.grid-price{grid-template-columns:1fr}
-    .emp{padding:28px 22px}
-    .trust{flex-direction:column;padding:22px}
-    .cta-row .btn{flex:1 1 100%}
+  @media (max-width:900px){
+    th,td{padding-inline:12px} th:first-child{width:26%} th:nth-child(3){width:20%}
   }
-  .homebtn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;color:var(--navy);background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:99px;white-space:nowrap}
-  .homebtn:hover{border-color:var(--blue);color:var(--blue)}
-  :root[data-theme="dark"]{--navy:#DCE7F7; --navy-2:#1A2A40; --blue:#3478F6; --blue-soft:#15294A; --ink:#E4EAF2; --muted:#9AA8BA; --line:#30323e; --card:#13141c; --bg:#0a0a0f; --bg-2:#121E30; --ok:#3CCB7F; --ok-soft:#10301F; --warn:#FF8A5B; --warn-soft:#3A1E12; --deep:#0A1320; --deep-2:#15233A; --nav-bg:rgba(13,22,36,.92); --hero-top:#101D31; --hover:#1A2940; --trust-bg:#2A1A10; --trust-line:#5A3420; --trust-h:#FFB48A; --trust-p:#E3C3AE; --shield:#3E2415; --proto-bg:#33290F; --proto-line:#5C4A1A; --proto-ink:#F2C14E; --rec-bg:#3A1515; --rec-line:#7A2E2E; --rec-ink:#FF9C9C; --amber:#F2C14E; --amber-soft:#33290F; color-scheme:dark}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--navy:#DCE7F7; --navy-2:#1A2A40; --blue:#3478F6; --blue-soft:#15294A; --ink:#E4EAF2; --muted:#9AA8BA; --line:#30323e; --card:#13141c; --bg:#0a0a0f; --bg-2:#121E30; --ok:#3CCB7F; --ok-soft:#10301F; --warn:#FF8A5B; --warn-soft:#3A1E12; --deep:#0A1320; --deep-2:#15233A; --nav-bg:rgba(13,22,36,.92); --hero-top:#101D31; --hover:#1A2940; --trust-bg:#2A1A10; --trust-line:#5A3420; --trust-h:#FFB48A; --trust-p:#E3C3AE; --shield:#3E2415; --proto-bg:#33290F; --proto-line:#5C4A1A; --proto-ink:#F2C14E; --rec-bg:#3A1515; --rec-line:#7A2E2E; --rec-ink:#FF9C9C; --amber:#F2C14E; --amber-soft:#33290F; color-scheme:dark} }
-  .themebtn{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:17px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;flex:0 0 auto;padding:0}
-  .themebtn:hover{border-color:var(--blue)}
-  textarea,input[type=text]{background:var(--card);color:var(--ink)}
+  @media (max-width:820px){
+    .grid3{grid-template-columns:minmax(0,1fr)}
+    /* the track turns and runs down the left side */
+    .steps{grid-template-columns:minmax(0,1fr);gap:34px}
+    .steps::before{top:6px;bottom:6px;left:20px;right:auto;width:12px;height:auto}
+    .step{padding-left:80px;min-height:60px}
+    .num{position:absolute;left:0;top:0;width:52px;height:52px;margin:0}
+  }
+  @media (max-width:700px){
+    h1{font-size:min(7.4vw,36px)} h2{font-size:min(7.4vw,29px)}
+    .hero{padding:16px 0 40px} .hero .wrap{gap:40px}
+    .cta-row .s-btn{width:100%}
+    .phone{padding:22px 16px 24px}
+    .bubble.ai{margin-right:12px} .bubble.me{margin-left:12px}
+    .score{gap:16px} .ring{--size:84px}
+    .pcard{padding:22px 24px 24px}
+    .grid4,.grid-price{grid-template-columns:minmax(0,1fr)}
+    .role + .role{margin-top:var(--gap)}
+    /* the table becomes a list: the question, then each answer beside its name */
+    .tablewrap{padding:8px 18px} .tablewrap::before,thead{display:none}
+    table,tbody,tr,td{display:block;width:auto}
+    tbody tr{padding:18px 0 20px;background:var(--s-groove) bottom/100% 2px no-repeat} tbody tr:last-child{background:none}
+    tr > td{position:relative;padding:5px 0 5px 128px;background:none;font-size:16px}
+    td:first-child{padding:0 0 8px;font-size:18px;font-weight:600}
+    td::before{position:absolute;left:0;font-weight:400;color:var(--s-label)}
+    td:nth-child(2)::before{content:"YouTube"} td:nth-child(3)::before{content:"ChatGPT"} td:nth-child(4)::before{content:"Generic mock apps";width:100px} td:nth-child(4){min-height:58px}
+    tr > td.us{margin:8px -10px 0;padding:11px 14px 11px 138px;border-radius:20px;background:var(--s-face);box-shadow:var(--s-knob)}
+    td.us::before{content:"HireMate";left:14px;font-weight:600;color:var(--s-ink)}
+    .trust{flex-direction:column;align-items:flex-start;gap:20px;padding:26px 24px 28px} .shield{width:72px;height:72px}
+    .emp{gap:26px;padding:28px 22px 26px} .emp h2{font-size:29px} .stat{padding:20px 22px 24px}
+    summary{padding-block:12px}
+    .final{padding-bottom:36px} .final .s-btn{width:100%}
+    details{padding-left:22px} summary{font-size:17px} details p{padding-right:12px}
+  }
 </style>
 <link rel="canonical" href="https://samsm.vercel.app/hiremate-survey/home/">
 <meta property="og:url" content="https://samsm.vercel.app/hiremate-survey/home/">
@@ -174,23 +154,23 @@
 </head>
 <body>
 
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="hiremate"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="hiremate"></script>
 
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">For BFSI and analyst jobs · English + हिंदी</span>
+      <p class="eyebrow">For BFSI and analyst jobs · English + <span lang="hi">हिंदी</span></p>
       <h1>Practise the real interview before the real interview.</h1>
       <p class="lede">HireMate plays the interviewer for your exact role: the collections call, the loan pitch, the credit case. Then it tells you what to fix.</p>
-      <p class="hi">असली इंटरव्यू से पहले, असली जैसी प्रैक्टिस। हिंदी में भी।</p>
+      <p class="hi" lang="hi">असली इंटरव्यू से पहले, असली जैसी प्रैक्टिस। हिंदी में भी।</p>
       <div class="cta-row">
-        <a class="btn primary main-action" href="../demo/">Try a free mock interview →</a>
+        <a class="s-btn s-btn-main main-action" href="../demo/">Try a free mock interview</a>
       </div>
       <p class="hint">No sign-up for the demo · Takes 5 minutes</p>
     </div>
 
-    <div class="phone" aria-label="Example of a HireMate mock interview">
-      <div class="phone-top"><span>Mock interview · Round 2 of 3</span><span class="pill">Collections · हिंदी</span></div>
+    <div class="phone" role="group" aria-label="Example of a HireMate mock interview">
+      <div class="phone-top"><span>Mock interview · Round 2 of 3</span><span class="s-chip">Collections · हिंदी</span></div>
       <div class="bubble ai"><div class="who">Interviewer (as customer)</div>मेरी तीन EMI बाकी हैं। एक महीने से दुकान बंद है। आप बार-बार फ़ोन क्यों कर रहे हैं?</div>
       <div class="bubble me"><div class="who">You</div>मैं समझता हूँ सर। क्या हम इस हफ़्ते थोड़ा भुगतान और बाकी के लिए एक तारीख तय कर सकते हैं?</div>
       <div class="score">
@@ -201,7 +181,7 @@
   </div>
 </header>
 
-<section class="problem">
+<section>
   <div class="wrap">
     <h2>Most people prepare with YouTube and ChatGPT.</h2>
     <p class="lede">Neither will play the angry customer, and nobody tells you why you didn't get the job.</p>
@@ -214,10 +194,10 @@
 </section>
 
 <section id="how">
-  <div class="wrap center">
+  <div class="wrap">
     <h2>How it works</h2>
     <p class="lede">Three steps, about 15 minutes, on your phone.</p>
-    <div class="steps" style="text-align:left">
+    <div class="steps">
       <div class="step"><div class="num">1</div><h3>Pick your role and language</h3><p>Collections, field sales, credit analyst or data analyst. English or Hindi.</p></div>
       <div class="step"><div class="num">2</div><h3>Talk to the interviewer</h3><p>Answer out loud. The interviewer asks follow-ups and plays the customer in role-play rounds.</p></div>
       <div class="step"><div class="num">3</div><h3>Get your score and fixes</h3><p>A score for each round, what you did well, the 3 things to fix, and where you rank against others for the same role.</p></div>
@@ -225,12 +205,10 @@
   </div>
 </section>
 
-<section class="roles" id="roles">
+<section id="roles">
   <div class="wrap">
-    <div class="center">
-      <h2>Built for the jobs that hire the most freshers</h2>
-      <p class="lede">Each mock follows how banks and NBFCs actually interview for that role.</p>
-    </div>
+    <h2>Built for the jobs that hire the most freshers</h2>
+    <p class="lede">Each mock follows how banks and NBFCs actually interview for that role.</p>
     <div class="grid4">
       <div class="role"><div class="tag">Field role</div><h3>Collections Officer</h3><p class="sub">Recovery-call role-play, handling an angry customer, staying within fair-practice rules.</p><p class="q">"I've missed three EMIs. My shop is closed. Why do you keep calling?"</p><p class="lang">English · हिंदी</p></div>
       <div class="role"><div class="tag">Field role</div><h3>Field Sales / Relationship Executive</h3><p class="sub">Product pitch, objection handling, planning against a month-end target.</p><p class="q">"Another bank offered me a lower rate. Why should I take yours?"</p><p class="lang">English · हिंदी</p></div>
@@ -242,10 +220,8 @@
 
 <section>
   <div class="wrap">
-    <div class="center">
-      <h2>Why not just use ChatGPT?</h2>
-      <p class="lede">You can. But you'd have to build the interview yourself, every time.</p>
-    </div>
+    <h2>Why not just use ChatGPT?</h2>
+    <p class="lede">You can. But you'd have to build the interview yourself, every time.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th></th><th>YouTube</th><th>ChatGPT</th><th>Generic mock apps</th><th class="us">HireMate</th></tr></thead>
@@ -260,10 +236,10 @@
   </div>
 </section>
 
-<section style="padding-top:0">
+<section>
   <div class="wrap">
     <div class="trust">
-      <div class="shield">🛡</div>
+      <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.1 7.9-7.5 9.6-4.4-1.7-7.5-5-7.5-9.6V5.8z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/></svg></div>
       <div>
         <h3>No job guarantees. No placement fees. Ever.</h3>
         <p>HireMate is a practice tool, not a placement agency. We will never ask you to pay to get a job. If anyone does, it's a scam: don't pay, and report it on the national cyber-crime helpline, 1930.</p>
@@ -272,12 +248,10 @@
   </div>
 </section>
 
-<section class="roles" id="pricing">
+<section id="pricing">
   <div class="wrap">
-    <div class="center">
-      <h2>Start free. Pay only when you're preparing.</h2>
-      <p class="lede">Job hunting comes in bursts, so there's no subscription you forget to cancel.</p>
-    </div>
+    <h2>Start free. Pay only when you're preparing.</h2>
+    <p class="lede">Job hunting comes in bursts, so there's no subscription you forget to cancel.</p>
     <div class="grid-price">
       <div class="price"><h3>Free</h3><div class="amt">₹0</div><div class="per">to start</div>
         <ul><li>Your profile</li><li>1 full mock interview</li><li>Basic feedback</li></ul></div>
@@ -288,7 +262,7 @@
       <div class="price"><h3>Colleges &amp; institutes</h3><div class="amt">Seats</div><div class="per">bought for your students</div>
         <ul><li>Job-Ready Pass per student</li><li>Batch progress report</li><li>Placement-week mock drives</li></ul></div>
     </div>
-    <p class="note center">Launch pricing, UPI accepted. Resume review on its own: ₹10.</p>
+    <p class="note">Launch pricing, UPI accepted. Resume review on its own: ₹10.</p>
   </div>
 </section>
 
@@ -296,8 +270,8 @@
   <div class="wrap">
     <div class="emp">
       <div>
-        <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#fff">For banks and NBFCs</span>
-        <h2 style="margin-top:14px">Hiring for field roles?</h2>
+        <p class="eyebrow">For banks and NBFCs</p>
+        <h2>Hiring for field roles?</h2>
         <p>Hear a 30-second clip of how a candidate handled your role-play, with the red-line check (no threats, calls only 8 a.m.–7 p.m.), before you call them in. Shared only with the candidate's consent. Employer pilots open after launch.</p>
       </div>
       <div class="stat"><b>Pay only if they stay</b><span>A fee per hire, due after the person has worked 30 days. No subscriptions.</span></div>
@@ -305,15 +279,17 @@
   </div>
 </section>
 
-<section class="final" style="padding-top:56px">
-  <div class="wrap" style="max-width:780px">
-    <h2 class="center">Questions</h2>
-    <details><summary>Is the demo a real AI interviewer?</summary><p>The demo is a clickable prototype. It uses your browser's voice input where available and scores your answers against what interviewers look for, to show how the product will work. The launch version uses a full voice AI interviewer.</p></details>
-    <details><summary>Do I need to speak, or can I type?</summary><p>Both work. Speaking is closer to a real interview, so we recommend it once you're comfortable.</p></details>
-    <details><summary>Which languages?</summary><p>English and Hindi at launch for field roles. More regional languages come next, starting with the ones our users ask for most.</p></details>
-    <details><summary>Will HireMate get me a job?</summary><p>No product can promise that, and you should be wary of anyone who does. HireMate helps you walk into the interview prepared and knowing what to fix.</p></details>
-    <div class="center" style="margin-top:34px">
-      <a class="btn primary main-action" href="../demo/">Try a free mock interview →</a>
+<section class="final">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Is the demo a real AI interviewer?</summary><p>The demo is a clickable prototype. It uses your browser's voice input where available and scores your answers against what interviewers look for, to show how the product will work. The launch version uses a full voice AI interviewer.</p></details>
+      <details><summary>Do I need to speak, or can I type?</summary><p>Both work. Speaking is closer to a real interview, so we recommend it once you're comfortable.</p></details>
+      <details><summary>Which languages?</summary><p>English and Hindi at launch for field roles. More regional languages come next, starting with the ones our users ask for most.</p></details>
+      <details><summary>Will HireMate get me a job?</summary><p>No product can promise that, and you should be wary of anyone who does. HireMate helps you walk into the interview prepared and knowing what to fix.</p></details>
+    </div>
+    <div>
+      <a class="s-btn s-btn-main main-action" href="../demo/">Try a free mock interview</a>
     </div>
   </div>
 </section>

@@ -1,0 +1,71 @@
+/* HireMate, soft design, Dec 2026. The rules the four pages share. The material, shadows, buttons and chips come from the
+   kit (assets/soft.css), which each page loads just before this file. What only one page needs is in that page's own <style>. */
+
+/* The product pages (landing, prototype, survey: <html class="product">) keep HireMate's blue as their one accent.
+   The strategy page keeps the kit's orange. */
+.product { --s-accent: #1f6feb; --s-accent-ink: #1850b0; --s-act: #1f66d8; --s-act-ink: #fff; }
+.product[data-theme=dark] { --s-accent: #4a8bff; --s-accent-ink: #8db6ff; --s-act: #2a68dc; }
+
+:root { --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Devanagari', sans-serif; --gap: 32px; --section: 44px; }
+@media (max-width: 700px) { :root { --gap: 24px; --section: 32px; } }
+
+* { box-sizing: border-box; }
+html { background: var(--s-bg); }
+body { margin: 0; background: var(--s-bg); color: var(--s-ink); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+button, input, textarea { font: inherit; color: inherit; }
+a, button, input, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.hidden { display: none !important; }          /* the scripts show and hide screens with this class: nothing may win over it */
+::selection { background: var(--s-accent); color: var(--s-act-ink); }
+.wrap { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+@media (max-width: 1000px) { .wrap { width: calc(100% - 56px); } }
+@media (max-width: 700px) { .wrap { width: calc(100% - 36px); } }
+
+h1, h2, h3, h4, p, ul { margin: 0; }
+h1, h2, h3, h4 { color: var(--s-ink); font-weight: 700; text-wrap: balance; }
+h1, h2 { line-height: 1.12; letter-spacing: -.04em; }
+h3, h4 { line-height: 1.3; letter-spacing: -.02em; }
+p, li, dd { text-wrap: pretty; }
+b { font-weight: 700; color: var(--s-ink); }
+a { color: inherit; }
+p a, .text-link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--s-off); text-decoration-thickness: 2px; text-underline-offset: 5px; transition: color .2s ease; }
+p a:hover, .text-link:hover { color: var(--s-accent-ink); text-decoration-color: var(--s-accent); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.eyebrow { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--s-accent-ink); }
+.lede { max-width: 720px; font-size: 19px; line-height: 1.55; color: var(--s-ink-2); }
+.sub, .muted { color: var(--s-ink-2); }
+a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input[type=text]:focus-visible { outline: var(--s-focus); outline-offset: 4px; }
+a:focus-visible { border-radius: 8px; }
+.s-btn:focus-visible { border-radius: var(--s-r-pill); }
+h1 + p, h2 + .lede { text-wrap: balance; }
+@media (max-width: 700px) { .lede { font-size: 17px; } }
+
+/* Lists: a small dot in the accent colour */
+.dots { padding: 0; list-style: none; }
+.dots li { position: relative; padding: 4px 0 4px 18px; font-size: 16px; line-height: 1.5; color: var(--s-ink-2); }
+.dots li::before { content: ""; position: absolute; left: 1px; top: calc(4px + .62em); width: 6px; height: 6px; border-radius: 50%; background: var(--s-accent); }
+
+/* The conversation, the same on the landing page and in the prototype: the interviewer is raised, your words are pressed in */
+.bubble { padding: 16px 20px 18px; border-radius: 26px 26px 26px 10px; background: var(--s-face); box-shadow: var(--s-up-1); }
+.mine, .bubble.me { padding: 16px 20px 18px; border-radius: 26px 26px 10px 26px; background: var(--s-bg); box-shadow: var(--s-in-2); }
+.who { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--s-label); }
+
+/* The score: a pressed ring, the accent line in it as long as the score, a raised disc with the number.
+   The page gives .ring a conic-gradient; it is drawn by ::before as a thin line. */
+.ring { position: relative; display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background-size: 0 0 !important; background-repeat: no-repeat !important; box-shadow: inset calc(var(--size) * .05) calc(var(--size) * .05) calc(var(--size) * .1) var(--s-lo), inset calc(var(--size) * -.05) calc(var(--size) * -.05) calc(var(--size) * .1) var(--s-hi); --blue: var(--s-accent); --line: transparent; }
+.ring::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: inherit; background-size: 100% 100% !important; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + .7px)); mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + .7px)); --w: max(3.5px, calc(var(--size) * .036)); }
+.ring span { position: relative; display: grid; place-items: center; width: 68%; height: 68%; border-radius: 50%; background: var(--s-bg); box-shadow: var(--s-up-1); font-size: calc(var(--size) * .27); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--s-ink); }
+
+/* Progress and bars: a pressed track with a solid line in it */
+.track { flex: 1; overflow: hidden; height: 14px; border-radius: var(--s-r-pill); background: var(--s-bg); box-shadow: var(--s-in-1); }
+.track i { display: block; height: 100%; border: 4px solid transparent; border-radius: var(--s-r-pill); background: var(--s-accent) padding-box; transition: width .35s var(--s-ease); }
+
+/* Fields */
+input[type=text], textarea { display: block; width: 100%; border: 0; background: var(--s-bg); box-shadow: var(--s-in-2); color: var(--s-ink); caret-color: var(--s-accent); }
+input[type=text] { min-height: 58px; padding: 0 24px; border-radius: var(--s-r-pill); }
+textarea { min-height: 140px; padding: 18px 24px; border-radius: 26px; line-height: 1.55; resize: vertical; }
+::-webkit-resizer { background: none; }          /* the grip would stick out of the round corner; pulling it still works */
+::placeholder { color: var(--s-label); opacity: 1; }
+
+@media (prefers-contrast: more), (forced-colors: active) { .bubble, .mine, .track, .ring, input[type=text], textarea { outline: 1px solid; } }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }

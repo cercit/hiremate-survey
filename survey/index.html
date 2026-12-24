@@ -1,104 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<html lang="en" class="product">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HireMate Research Survey</title>
-<script src="../theme.js"></script>
+<script src="../theme.js?v=51"></script>
 <meta name="description" content="5-minute anonymous survey on how freshers and early-career professionals prepare for job interviews.">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../hiremate.css?v=1">
 <style>
-  :root{
-    --navy:#0B2545; --blue:#1F6FEB; --blue-soft:#E8F0FE;
-    --ink:#132238; --muted:#5B6B80; --line:#E3E8EF;
-    --bg:#f6f7fa; --card:#FFFFFF; --ok:#12A150; --radius:14px;
-  
-    --deep:#0B2545; --deep-2:#13315C; --nav-bg:rgba(255,255,255,.92); --hero-top:#F3F7FE; --hover:#FBFCFE; --trust-bg:#FFF8F3; --trust-line:#F3D9C8; --trust-h:#8A2E07; --trust-p:#6B4A36; --shield:#FDE7D8; --proto-bg:#FFF4D6; --proto-line:#F2DDA4; --proto-ink:#8A5A00; --rec-bg:#FDECEC; --rec-line:#F3B6B6; --rec-ink:#B42318;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+  .wrap{max-width:780px;padding:6px 0 48px}
+  .wrap > header{position:sticky;top:var(--bar-h,0px);z-index:10;transition:top .28s ease;background:linear-gradient(var(--s-bg) calc(100% - 16px),transparent);padding:14px 0 18px}
+  .steps{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;color:var(--s-label)}
 
-  /* header + progress */
-  header{position:sticky;top:0;z-index:10;background:var(--bg);padding:16px 0 10px}
-  .brand{display:flex;align-items:center;gap:10px}
-  .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);position:relative;flex:0 0 auto}
-  .mark::after{content:"";position:absolute;inset:8px 7px 9px 8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
-  .brand b{font-size:19px;letter-spacing:-.3px;color:var(--navy)}
-  .brand span{font-size:12px;color:var(--muted);display:block;margin-top:-2px}
-  .bar{height:6px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .3s ease}
-  .steps{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  .card{margin-top:36px;padding:42px 44px 46px;border-radius:var(--s-r-xl);box-shadow:var(--s-up-4)}
+  h1{font-size:38px} h2{font-size:32px}
+  .card .lede{margin-top:12px;font-size:17px}
+  .q{margin-top:36px}
+  .title{display:block;text-wrap:pretty;margin-bottom:16px;font-size:18px;font-weight:600;line-height:1.45}
+  .req,.err{color:var(--s-bad)}
+  .hint{margin:-10px 0 16px;font-size:15px;color:var(--s-label)}
 
-  /* cards */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px}
-  h1{font-size:26px;line-height:1.25;margin:4px 0 8px;color:var(--navy);letter-spacing:-.4px}
-  h2{font-size:17px;margin:0 0 4px;color:var(--navy)}
-  .lede{color:var(--muted);margin:0 0 4px}
-  .q{margin:22px 0 0}
-  .q:first-of-type{margin-top:6px}
-  .q > label.title{display:block;font-weight:600;margin-bottom:10px}
-  .req{color:#C2410C;font-weight:600}
-  .hint{font-size:13px;color:var(--muted);margin:-4px 0 10px}
-
-  /* options */
-  .opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;
-       padding:12px 13px;margin-bottom:8px;cursor:pointer;background:var(--card);transition:.15s}
-  .opt:hover{border-color:#C7D6EA;background:var(--hover)}
-  .opt input{margin:3px 0 0;accent-color:var(--blue);width:18px;height:18px;flex:0 0 auto}
-  .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+  /* answers: raised; the chosen ones stay pressed in */
+  .opt{display:flex;gap:16px;align-items:center;min-height:56px;margin-bottom:14px;padding:14px 22px 14px 18px;border-radius:28px;box-shadow:var(--s-up-1);line-height:1.4;cursor:pointer;transition:box-shadow .22s var(--s-ease)}
+  .opt:hover{color:var(--s-accent-ink)}
+  .opt.sel{box-shadow:var(--s-in-2)}
+  .opt:has(:focus-visible){outline:var(--s-focus);outline-offset:3px}
   .opt span{flex:1}
-  input[type=text],textarea{
-    width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;
-    font:inherit;color:inherit;background:var(--card)}
-  textarea{min-height:96px;resize:vertical}
-  input[type=text]:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .opt input{appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:50%;background:var(--s-bg);box-shadow:var(--s-in-1);cursor:pointer;outline:0}
+  .opt input[type=checkbox]{border-radius:8px}
+  .opt input:checked{background:radial-gradient(circle,var(--s-accent) 0 5.5px,transparent 6.3px),var(--s-face);box-shadow:var(--s-knob)}
+  .opt input[type=checkbox]:checked{background:linear-gradient(var(--s-accent) 0 0) center/11px 11px no-repeat,var(--s-face)}
+  input[type=text]{margin-top:4px}
 
-  /* scale */
-  .scale{display:flex;gap:8px}
-  .scale button{flex:1;padding:14px 0;border:1px solid var(--line);background:var(--card);border-radius:11px;
-    font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
-  .scale button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .scale-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+  /* 1 to 5: a pressed track, the chosen number raised */
+  .scale{display:flex;padding:6px;border-radius:99px;box-shadow:var(--s-in-1)}
+  .scale button{flex:1;min-height:48px;padding:0;border:0;border-radius:99px;background:none;font-size:18px;font-weight:600;color:var(--s-ink-2);cursor:pointer}
+  .scale button.sel{background:var(--s-face);box-shadow:var(--s-knob);color:var(--s-accent-ink)}
+  .scale-lbl{display:flex;justify-content:space-between;margin-top:10px;padding:0 8px;font-size:15px;color:var(--s-label)}
 
-  /* nav */
-  .nav{display:flex;gap:10px;margin-top:22px}
-  button.primary{flex:1;background:var(--blue);color:#fff;border:0;border-radius:11px;padding:15px;
-    font:inherit;font-weight:600;cursor:pointer}
-  button.primary:disabled{opacity:.55;cursor:not-allowed}
-  button.ghost{background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:11px;
-    padding:15px 18px;font:inherit;cursor:pointer}
-  .err{color:#C2410C;font-size:14px;margin-top:10px;display:none}
-  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px}
-  .done{text-align:center;padding:34px 20px}
-  .done .tick{width:58px;height:58px;border-radius:50%;background:var(--ok);margin:0 auto 16px;position:relative}
-  .done .tick::after{content:"";position:absolute;left:20px;top:13px;width:14px;height:26px;
-    border-right:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(45deg)}
-  .hidden{display:none}
-  @media (min-width:700px){ h1{font-size:30px} .card{padding:26px 28px} }
-  .homebtn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;text-decoration:none;color:var(--navy);background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:99px;white-space:nowrap}
-  .homebtn:hover{border-color:var(--blue);color:var(--blue)}
-  .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  :root[data-theme="dark"]{--navy:#DCE7F7; --navy-2:#1A2A40; --blue:#3478F6; --blue-soft:#15294A; --ink:#E4EAF2; --muted:#9AA8BA; --line:#30323e; --card:#13141c; --bg:#0a0a0f; --bg-2:#121E30; --ok:#3CCB7F; --ok-soft:#10301F; --warn:#FF8A5B; --warn-soft:#3A1E12; --deep:#0A1320; --deep-2:#15233A; --nav-bg:rgba(13,22,36,.92); --hero-top:#101D31; --hover:#1A2940; --trust-bg:#2A1A10; --trust-line:#5A3420; --trust-h:#FFB48A; --trust-p:#E3C3AE; --shield:#3E2415; --proto-bg:#33290F; --proto-line:#5C4A1A; --proto-ink:#F2C14E; --rec-bg:#3A1515; --rec-line:#7A2E2E; --rec-ink:#FF9C9C; --amber:#F2C14E; --amber-soft:#33290F; color-scheme:dark}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--navy:#DCE7F7; --navy-2:#1A2A40; --blue:#3478F6; --blue-soft:#15294A; --ink:#E4EAF2; --muted:#9AA8BA; --line:#30323e; --card:#13141c; --bg:#0a0a0f; --bg-2:#121E30; --ok:#3CCB7F; --ok-soft:#10301F; --warn:#FF8A5B; --warn-soft:#3A1E12; --deep:#0A1320; --deep-2:#15233A; --nav-bg:rgba(13,22,36,.92); --hero-top:#101D31; --hover:#1A2940; --trust-bg:#2A1A10; --trust-line:#5A3420; --trust-h:#FFB48A; --trust-p:#E3C3AE; --shield:#3E2415; --proto-bg:#33290F; --proto-line:#5C4A1A; --proto-ink:#F2C14E; --rec-bg:#3A1515; --rec-line:#7A2E2E; --rec-ink:#FF9C9C; --amber:#F2C14E; --amber-soft:#33290F; color-scheme:dark} }
-  .themebtn{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:17px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;flex:0 0 auto;padding:0}
-  .themebtn:hover{border-color:var(--blue)}
-  textarea,input[type=text]{background:var(--card);color:var(--ink)}
+  .nav{display:flex;gap:22px;margin-top:40px}
+  .nav .main-action{flex:1}
+  .nav .main-action:disabled{opacity:.55;cursor:not-allowed}
+  .err{display:none;margin-top:18px;font-size:16px}
+  .foot{margin-top:34px;text-align:center;font-size:15px;color:var(--s-label)}
+  .done{padding-block:56px 60px;text-align:center}
+  .done .lede{margin-inline:auto;max-width:520px}
+  .tick{position:relative;width:112px;height:112px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle,var(--s-bg) 0 38px,transparent 38.5px 46px,var(--s-accent) 46.5px 49.5px,transparent 50px);box-shadow:var(--s-in-2)}
+  .tick::before{content:"";position:absolute;inset:18px;border-radius:50%;box-shadow:var(--s-up-1)}
+  .tick::after{content:"";position:absolute;left:49px;top:39px;width:9px;height:19px;border:solid var(--s-accent);border-width:0 3px 3px 0;transform:rotate(45deg)}
+  @media (max-width:700px){
+    .card{padding:28px 20px 30px} h1{font-size:30px} h2{font-size:26px} .title{font-size:17px}
+    .opt{padding:12px 16px 12px 14px;gap:14px}
+    .nav{gap:16px;margin-top:30px}
+    .done{padding-block:40px 44px}
+  }
 </style>
 <link rel="canonical" href="https://samsm.vercel.app/hiremate-survey/survey/">
 <meta name="robots" content="noindex, follow">
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=2" data-site="hiremate"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="hiremate"></script>
 <div class="wrap">
 
   <header>
-    
-    <div class="bar"><i id="barFill"></i></div>
+    <div class="track"><i id="barFill" style="width:0"></i></div>
     <div class="steps"><span id="stepLabel">Getting started</span><span id="stepCount"></span></div>
   </header>
 
@@ -114,7 +81,7 @@
         <label class="opt"><input type="radio" name="eligible" value="No"><span>No</span></label>
       </div>
     </div>
-    <div class="nav"><button class="primary main-action" data-next="1">Start</button></div>
+    <div class="nav"><button class="s-btn s-btn-main main-action" data-next="1">Start</button></div>
     <p class="err" id="e0">Please choose one option.</p>
   </section>
 
@@ -166,7 +133,7 @@
       <input type="text" id="language_other" class="hidden" placeholder="Which language?">
     </div>
 
-    <div class="nav"><button class="ghost" data-back="0">Back</button><button class="primary main-action" data-next="2">Next</button></div>
+    <div class="nav"><button class="s-btn" data-back="0">Back</button><button class="s-btn s-btn-main main-action" data-next="2">Next</button></div>
     <p class="err" id="e1">Please answer all the questions marked *.</p>
   </section>
 
@@ -234,7 +201,7 @@
       </div>
     </div>
 
-    <div class="nav"><button class="ghost" data-back="1">Back</button><button class="primary main-action" data-next="3">Next</button></div>
+    <div class="nav"><button class="s-btn" data-back="1">Back</button><button class="s-btn s-btn-main main-action" data-next="3">Next</button></div>
     <p class="err" id="e2">Please answer all the questions marked *.</p>
   </section>
 
@@ -290,7 +257,7 @@
       <textarea id="story" placeholder="In your own words. English or Hindi, both are fine."></textarea>
     </div>
 
-    <div class="nav"><button class="ghost" data-back="2">Back</button><button class="primary main-action" data-next="4">Next</button></div>
+    <div class="nav"><button class="s-btn" data-back="2">Back</button><button class="s-btn s-btn-main main-action" data-next="4">Next</button></div>
     <p class="err" id="e3">Please answer all the questions marked *.</p>
   </section>
 
@@ -303,7 +270,7 @@
       <p class="hint">Used only to schedule that one call. Never shared, never used for marketing. Leave it blank if you'd rather not.</p>
       <input type="text" id="contact" placeholder="Name + phone or email">
     </div>
-    <div class="nav"><button class="ghost" data-back="3">Back</button><button class="primary main-action" id="submitBtn">Submit</button></div>
+    <div class="nav"><button class="s-btn" data-back="3">Back</button><button class="s-btn s-btn-main main-action" id="submitBtn">Submit</button></div>
     <p class="err" id="e4">Something went wrong. Please check your connection and try again.</p>
     <p class="foot">Your answers are anonymous. We don't collect your email unless you type it above.</p>
   </section>
