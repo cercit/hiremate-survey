@@ -5,6 +5,7 @@
    The strategy page keeps the kit's orange. */
 .product { --s-accent: #1f6feb; --s-accent-ink: #1850b0; --s-act: #1f66d8; --s-act-ink: #fff; }
 .product[data-theme=dark] { --s-accent: #4a8bff; --s-accent-ink: #8db6ff; --s-act: #2a68dc; }
+.product[data-theme=dark][data-look=neon] { --s-act-ink: #fff; }  /* neon has dark words on green, this button stays blue */
 
 :root { --font: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans Devanagari', sans-serif; --gap: 32px; --section: 44px; }
 @media (max-width: 700px) { :root { --gap: 24px; --section: 32px; } }
